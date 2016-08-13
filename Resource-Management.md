@@ -1,6 +1,4 @@
-Heaps 带有全面的 asset/resource 管理框架使你可以定制专有的 asset 封装系统。
-
-Heaps provides a complete asset/resource management framework that can be customized with your own asset packaging system.
+Heaps 带有完善的 asset/resource 管理框架使。
 
 ## Getting Started
 
@@ -9,6 +7,10 @@ Heaps provides a complete asset/resource management framework that can be custom
 ```haxe
 var tile = hxd.Res.myDirectory.myBitmap.toTile();
 ```
+
+&nbsp;
+&nbsp;
+&nbsp;
 
 请注意 `hxd.Res` 会自动扫描项目的 `res` 文件夹（或者通过 `-D resourcePath=PATH/TO` 定义的文件夹）。然后列出所有资源（所有资源都会智能提示给 IDE, 以确保你不会输错它们的名字，你只需要按下 Tab 键就可以自动补齐）。资源的类型依赖于文件的扩展名，资源文件将按下边方式转换成 Heaps 对应的类型:
 
@@ -21,7 +23,9 @@ var tile = hxd.Res.myDirectory.myBitmap.toTile();
  * `atlas`: [hxd.res.Atlas](https://github.com/ncannasse/heaps/blob/master/hxd/res/Atlas.hx)
  * other: [hxd.res.Resource](https://github.com/ncannasse/heaps/blob/master/hxd/res/Resource.hx) (still allows you to ready binary data)
 
-（超级便利的资源管理器）
+&nbsp;
+&nbsp;
+&nbsp;
 
 ## 资源加载器
 
@@ -55,6 +59,10 @@ for(i in 0...5)
 同样可以在运行时加载外部资源，例如通过调用 `hxd.net.BinaryLoader`。
 一旦当你获得二进制资源，可以使用 `hxd.res.Any.fromBytes` 将它转换成 Any，再通过这个对象转换成你想要的资源类型。
 
+&nbsp;
+&nbsp;
+&nbsp;
+
 ## 文件系统
 
 资源文件的访问是通过虚拟文件系统（实现了 [FileSystem](https://github.com/ncannasse/heaps/blob/master/hxd/fs/FileSystem.hx) 接口。）。
@@ -75,6 +83,10 @@ Heaps 已经提供了下边几种文件系统:
 
 * `hxd.Res.initPak()` 对应用于 PAK FileSystem - 将从本地文件系统依次加载 res.pak, res1.pak, res2.pak, 等等，直到找不到 resN.pak 文件
 
+&nbsp;
+&nbsp;
+&nbsp;
+
 ## PAK 打包
 
 你可以使用下边命令将资源文件夹(默认为 res)打包成 `pak` 文件
@@ -82,6 +94,10 @@ Heaps 已经提供了下边几种文件系统:
 ```
 haxelib run heaps pak
 ```
+
+&nbsp;
+&nbsp;
+&nbsp;
 
 ## PAK 运行时加载
 

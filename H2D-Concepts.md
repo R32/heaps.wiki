@@ -61,7 +61,6 @@
 &nbsp;
 
 **Bitmap Sprite**
->_A Bitmap sprite (represented by ) is a Sprite that allows you to display an unique Tile at the sprite position, such as in the previous example._
 > 位图（[h2d.Bitmap](https://github.com/ncannasse/heaps/blob/master/h2d/Bitmap.hx)）是一个 sprite ，它允许在 sprite 的所在位置显示一个单独的 Tile 。如下边的示例
 
 &nbsp;
@@ -99,7 +98,7 @@
     }
 ```
 
-通过更改 Tile 的支点我们可以很容易地创建一个绕着中心点旋转的图片:  将下边代码加入到 init 方法的最后
+通过更改 Tile 的支点我们可以很容易地创建一个绕着中心点旋转的图片:  将下边代码加入到 `init` 方法的最后
 
 ```haxe
     bmp.tile.dx = -50;

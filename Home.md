@@ -2,9 +2,9 @@
 
 ------
 
-**Heaps** 是一个跨平台图形引擎用于高性能游戏，在桌面端和移动端都将使用 GPU 渲染。目前这个框架支持 HTML5 WebGL, Flash Stage3D, 原生手机(iOS 和 Android)，以及桌面平台的 OpenGL。
+**Heaps** 是一个跨平台图形引擎用于高性能游戏，在桌面端和移动端都将使用 GPU 渲染。目前这个框架支持 HTML5 WebGL，Flash Stage3D，原生手机(iOS 和 Android)，以及桌面平台的 OpenGL。
 
-Heaps 的 API 由下列顶层包组成:
+Heaps 的 API 由下列顶层包（目录）组成:
 
 - **`h2d`** : 用于 2D 显示（如: 2D 游戏或菜单界面）
 - **`h3d`** : 用于展现 3D 模型
@@ -22,6 +22,11 @@ Heaps 的 API 由下列顶层包组成:
   > 可以先 `git clone https://github.com/ncannasse/heaps.git PATH/TO --depth=1 ` 到本地
   >
   > 然后 `haxelib dev heaps PATH/TO`
+
+
+&nbsp;
+&nbsp;
+&nbsp;
 
 
 尝试运行下边这个示例：`haxe main Main -lib heaps -js test.js`
@@ -47,6 +52,9 @@ Heaps 的 API 由下列顶层包组成:
     }
 ```
 
+&nbsp;
+&nbsp;
+&nbsp;
 
 * 如果你想将上边示例编译为 javascript 用于 html5
   - 需要一个 html 文件并使用 `<script type="text/javascript" src="test.js"></script>` 添加编译后的文件。

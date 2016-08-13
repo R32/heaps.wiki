@@ -1,7 +1,5 @@
 在 h2d 上创建 sprite sheet 动画非常的容易。
 
-Instead of using [`h2d.Bitmap`] to display a single Tile, you can use [`h2d.Anim`] to display a list of tiles that will automatically be played:
-
 ```haxe
     // 通过不同的颜色值创建 3 个 tile。
     var t1 = h2d.Tile.fromColor(0xFF0000, 30, 30);
