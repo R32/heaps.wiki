@@ -1,14 +1,20 @@
-The following properties and methods can be accessed on any Sprite:
+Sprite 类包含有如下方法及属性:
 
-* `x` and `y` : the position in pixels relative to the parent Sprite (or in the Scene)
-* `rotation` : the rotation of the sprite in radians
-* `scaleX` and `scaleY` : the horizontal and vertical scaling values for this Sprite (default to (1,1)). You can uniformaly increase the current scales by calling sprite.scale(1.1) or set them to give value by using sprite.setScale(value).
-* `visible` : when visible is set to false, a sprite is still updated (position is calculated and animation still plays) but the sprite and all its children are not displayed
-* `parent` : the current parent Sprite, or null if it has not been added
-* `remove()` : remove the sprite from its parent. This will prevent it from being updated and displayed
-* `addChild()` : adds the specified sprite to the children list
-* `for( s in sprite ) {...}` : iterates over all the current children
+* `x` and `y`: 以像素为单位表示其位于父对象的位置
 
-Sprite instances have other properties and methods which can be discovered by visiting the [`h2d.Sprite`] API section.
+* `rotation` : 以弧度为单位的旋转值
 
-[`h2d.Sprite`]:https://github.com/ncannasse/heaps/blob/master/h2d/Sprite.hx
+* `scaleX` and `scaleY` : 水平或垂直方向缩放（默认为 (1, 1)）。`scale` 方法将同时设置二个值。例如增量放大: s.scale(1.1)。
+
+* `visible` : 是否可见。即使设置为 false，sprite 仍然会计算更新(位置和动画仍然会继续)，只是不显示
+  - TODO: 似乎后来有所改动。
+
+* `parent` : 当前父对象，或者为 null 如果还没有设置。
+
+* `remove()` : 从父对象中移除自身, 这时 sprite 将不会再计算更新及显示
+
+* `addChild()` : 添加子 sprite　到子显示列表的最顶层(和 flash 显示列表一样数字最大即位于显示的最顶层)
+
+* `for( s in sprite ) {...}` : 迭代所有当前 sprite 的所有子对象
+
+更多细节，可参考源码或 API...

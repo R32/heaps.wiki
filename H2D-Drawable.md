@@ -1,20 +1,31 @@
-H2D classes that can display something on screen usually extend the [`h2d.Drawable`] class.
+通常可以显示在屏幕的都是 h2d.Drawable 类的子类.
 
-Each Drawable (including [`h2d.Bitmap`]) has then several properties that can be manipulated:
+每个 Drawable(包括 h2d.Bitmap) 具有一些可以操作的属性:
 
-* `alpha` : this will change the amount of transparency your drawable is displayed with. For instance a value of 0.5 will display a Tile with 50% opacity.
-* `color` : color is the color multiplier of the drawable. You can access its individual channels with (r,g,b,a) components. It is initialy set to white (all components are set to 1.). Setting for instance the (r,g,b) components to 0.5 will make the tile appear more dark.
-* `blendMode` : the blend mode tells how the drawable gets composited with the background color when its drawn on the screen. The background color refers to the screen content at the time the sprite is being drawn. This can be another sprite content if it was drawn before at the same position. The following blend mode values are available :
- + `Alpha` (default) : the drawable blends itself with the background using its alpha value. An opaque pixel will erase the background, a fully transparent one will be ignored.
- + `None` : this disable the blending with the background. Alpha channel is ignored and the color is written as-it. This offers the best display performances for large backgrounds that have nothing showing being them
- + `Add` : the drawable color will be added to the background, useful for creating explosions effects or particles for instance.
- + `SoftAdd` : similar to Add but will prevent over saturation
- + `Multiply` : the sprite color is multiplied by the background color
- + `Erase` : the sprite color is substracted to the background color
-* `filter` : when a sprite is scaled (upscaled or downscaled), by default Heaps will use the nearest pixel in the Tile to display it. This will create a nice pixelated effect for some games, but might not looks good on your game. You can try to set the filter value to true, which will enable bilinear filtering on the sprite, making it looks less sharp and more smooth/blurry.
-* `shaders` : each `Drawable` can have shaders added to modify their display. Shaders will be introduced later in this manual.
+* `alpha` : 透明度. 取值范转为 0~1.0.
 
-`Drawable` instances have other properties which can be discovered by visiting the [`h2d.Drawable`] API section.
+* `color` : 颜色是一个 h3d.Vector 类。可访问其各自的颜色通道(r, g, b, a). 当设置其所有为值 1 时将为白色. 0.5 则为灰色.
 
-[`h2d.Bitmap`]:https://github.com/ncannasse/heaps/blob/master/h2d/Bitmap.hx
-[`h2d.Drawable`]:https://github.com/ncannasse/heaps/blob/master/h2d/Drawable.hx
+  > 可以在 hxd.Math 中找到 b2f/f2b 用于 255 与 1.0 的相互转换。
+
+* `blendMode` : 混合模式表示如何绘制自身与其背景颜色，建议查看 flash 手册的 BlendMode 或
+
+  - `Alpha`(default) : 绘制自身像素的 alpha 值应用于背景， 不透明的像素将擦除背影， 完全透明将被忽略。
+
+  - `None` : 禁用背景混合，透明通道将被忽略，这提供了最好的显示性能。
+
+  - `Add` : 颜色将附加到背景，可用于创建爆炸或精粒子效果（如果当前颜色不包含透明值那么结果和 SoftAdd 一样）
+
+  - `SoftAdd` : 类似于 Add，但忽略当前颜色的透明通道,
+
+  - `Multiply` : 颜色乘以背景颜色。TODO
+
+  - `Erase` : 减去背景颜色。TODO:
+
+  - `Screen` : TODO:（个人注: 感觉和 SoftAdd 好像没什么差别）
+
+* `filter` : 当 sprite 发生了缩放（放大或缩小），默认情况下 Heaps 将使用最近的像素显示。这个能创建漂亮的像素效果对于一些游戏，但很可能并不适合你的游戏。你可以尝试设置这个值为 true，这将启用 bilinear 滤镜，使 sprite 看上去有些模糊不会那么尖锐。
+
+* `shaders` : 每个 `Drawable` 可以添加 shaders 用于修改其显示, Shaders 将在后边介绍
+
+[h2d.Drawable](https://github.com/ncannasse/heaps/blob/master/h2d/Drawable.hx) 的其它属性可以参考源码 API
