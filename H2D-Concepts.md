@@ -1,9 +1,8 @@
-Before discussing H2D in-depth, let's introduce a few concepts that we will use throughout the documentation:
-
+在深入讨论 H2D 之前，我们将介始一些概念
 
 
 **In-Memory Bitmap**
->_A Bitmap (represented by [h2d.BitmapData](https://github.com/ncannasse/heaps/blob/master/hxd/BitmapData.hx)) is a picture stored in local memory which you can modify and access its individual pixels. In Heaps, before being displayed, a Bitmap needs to be turned into a Texture_  
+> 位图数据([h2d.BitmapData](https://github.com/ncannasse/heaps/blob/master/hxd/BitmapData.hx)) 存储于内存，你可以修改修改以及访问其中的某个像素，在 heaps 中显示这张图片先转换成 Texture(纹理)。
 
 &nbsp;
 &nbsp;
@@ -13,7 +12,7 @@ Before discussing H2D in-depth, let's introduce a few concepts that we will use 
 &nbsp;
 
 **Texture**
->_A Texture (represented by [h3d.mat.Texture](https://github.com/ncannasse/heaps/blob/master/h3d/mat/Texture.hx)) whose per-pixel data is located in GPU memory. You can no longer access its pixels or modify it in an efficient way. But it can be used to display 3D models or 2D pictures._
+> 纹理([h3d.mat.Texture](https://github.com/ncannasse/heaps/blob/master/h3d/mat/Texture.hx)) 像素数据已经分配到显存，因此你不能访问或修改其中的某个像素，但是可以用于显示 2D 图片或 3D 模型
 
 &nbsp;
 &nbsp;
@@ -23,7 +22,7 @@ Before discussing H2D in-depth, let's introduce a few concepts that we will use 
 &nbsp;
 
 **Tile**
->_A Tile (represented by [h2d.Tile](https://github.com/ncannasse/heaps/blob/master/h2d/Tile.hx)) is a sub part of a Texture. For instance a 256x256 Texture might contain several graphics, such as different the frames of an animated sprite. A Tile will be a part of this texture, it has a (x,y) position and a (width,height) size in pixels. It can also have a pivot position (dx,dy)._
+> 图贴([h2d.Tile](https://github.com/ncannasse/heaps/blob/master/h2d/Tile.hx))，属于 texture 的一部分。例如一个 256x256 大小的 texture 可能包含有多个图贴，如帧动画。图贴以像素为单位包含有坐标(x, y), 大小(width, height)以及支点位置(pivot position)(dx, dy)等属性
 
 &nbsp;
 &nbsp;
@@ -33,7 +32,7 @@ Before discussing H2D in-depth, let's introduce a few concepts that we will use 
 &nbsp;
 
 **Tile Pivot**
->_By default a Tile pivot is to the upper left corner of the part of the texture it represents. The pivot can be moved by modifying the (dx,dy) values of the Tile. For instance by setting the pivot to (-tile.width,-tile.height), it will now be at the bottom right of the Tile. Changing the pivot affects the way Bitmap Sprites are displayed and the way local transformations (such as rotations) are performed._
+> 默认情况下支点位置位于 Tile 自身的左上角(0, 0)，支点位置可通过修改 dx, dy 值来改变。例如设置 pivot 为 (-tile.width, -tile.height) 后支点位置则在 Tile 自身的右下角。更改 pivot 将会影响到 sprite 的显示以及变形(如: 旋转)
 
 &nbsp;
 &nbsp;
@@ -43,8 +42,7 @@ Before discussing H2D in-depth, let's introduce a few concepts that we will use 
 &nbsp;
 
 **Sprite**
->_A Sprite (represented by [h2d.Sprite](https://github.com/ncannasse/heaps/blob/master/h2d/Sprite.hx)) is the base class of all of H2D displayable objects. A Sprite has a position (x,y), a scale (scaleX,scaleY), a rotation. It can contain other Sprites which will inherit its transformations, creating a scene tree_
-
+> [h2d.Sprite](https://github.com/ncannasse/heaps/blob/master/h2d/Sprite.hx) 是所有 2D 显示对象的基类。它包含有坐标(x, y), 缩放(scaleX, scaleY), 旋转角度(rotation)等等这些属性。它可以包含(addChild)其它的 sprite。
 &nbsp;
 &nbsp;
 &nbsp;
@@ -53,7 +51,7 @@ Before discussing H2D in-depth, let's introduce a few concepts that we will use 
 &nbsp;
 
 **Scene**
->_The Scene (represented by [h2d.Scene](https://github.com/ncannasse/heaps/blob/master/h2d/Scene.hx)) is a special Sprite which is at the root of the scene tree. In hxd.App is it accessible with the s2d variable. You will need to add your Sprites to the scene before they can be displayed. The Scene also handles events such as clicks, touch, and keyboard keys._
+> 场景([h2d.Scene](https://github.com/ncannasse/heaps/blob/master/h2d/Scene.hx))，一个特殊的 sprite 位于显示树的根部，在 hxd.App 类中可以通过属性 s2d 访问它。 你应该把需要显示的 sprite 添加到场景。场景同样可以处理交互事件，如 click, touch 以及键盘按键
 
 &nbsp;
 &nbsp;
@@ -63,7 +61,8 @@ Before discussing H2D in-depth, let's introduce a few concepts that we will use 
 &nbsp;
 
 **Bitmap Sprite**
->_A Bitmap sprite (represented by [h2d.Bitmap](https://github.com/ncannasse/heaps/blob/master/h2d/Bitmap.hx)) is a Sprite that allows you to display an unique Tile at the sprite position, such as in the previous example._
+>_A Bitmap sprite (represented by ) is a Sprite that allows you to display an unique Tile at the sprite position, such as in the previous example._
+> 位图（[h2d.Bitmap](https://github.com/ncannasse/heaps/blob/master/h2d/Bitmap.hx)）是一个 sprite ，它允许在 sprite 的所在位置显示一个单独的 Tile 。如下边的示例
 
 &nbsp;
 &nbsp;
@@ -72,31 +71,36 @@ Before discussing H2D in-depth, let's introduce a few concepts that we will use 
 &nbsp;
 &nbsp;
 
-Now that the basic concepts have been introduced, let's get back to our previous example, this time with comments:
+通过上边的介绍，让我们回到 Home 页中的示例,
+
 ```haxe
     class Main extends hxd.App {
         var bmp : h2d.Bitmap;
         override function init() {
-            // allocate a Texture with red color and creates a 100x100 Tile from it
+            // 使用颜色值分配一个 Texture 并返回一个 100x100 大小的 Tile
             var tile = h2d.Tile.fromColor(0xFF0000, 100, 100);
-            // create a Bitmap sprite, which will display the tile
-            // and will be added to our 2D scene (s2d)
+            // 创建 Bitmap sprite, 将会显示这个 Tile
+	    // 第二个参数表示创建后将添加到 2D 场景(s2d)
             bmp = new h2d.Bitmap(tile, s2d);
-            // modify the display position of the Bitmap sprite
+            // 修改 Bitmap sprite 的显示位置
             bmp.x = s2d.width * 0.5;
             bmp.y = s2d.height * 0.5;
         }
-        // on each frame
+
+        // 这个方法在每一帧将会被调用
         override function update(dt:Float) {
-            // increment the display bitmap rotation by 0.1 radians
+            // 增加 Bitmap sprite 的旋转值, 每次　0.1　弧度
             bmp.rotation += 0.1;
         }
+
         static function main() {
             new Main();
         }
     }
 ```
-We can easily make the Bitmap rotate around its center by changing the tile pivot, by adding the following lines:
+
+通过更改 Tile 的支点我们可以很容易地创建一个绕着中心点旋转的图片:  将下边代码加入到 init 方法的最后
+
 ```haxe
     bmp.tile.dx = -50;
     bmp.tile.dy = -50;
