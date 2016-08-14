@@ -1,4 +1,5 @@
 * **[Home](https://github.com/r32/heaps/wiki)**
+* [Getting Started](https://github.com/r32/heaps/wiki/Getting-Started)
 
 * **H2D**
  + [H2D Concepts](https://github.com/r32/heaps/wiki/H2D-Concepts)
@@ -13,6 +14,7 @@
  + H2D Layers
  + Filters
  + Scene Size and Zoom
+ + [H2D Comp + CSS](https://github.com/r32/heaps/wiki/H2D-CSS)
 
 * **H3D**
  + Scene and Camera
