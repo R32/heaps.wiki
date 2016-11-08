@@ -45,7 +45,7 @@ hxd.Res.loader = new hxd.res.Loader(hxd.fs.EmbedFileSystem.create());
 
 ### 动态加载资源
 
-有时候，我们只能在程序中动态地计算出资源的相对路径，这时通过 hxd.Res.xxx 这种资源访问方式就不再适用了，这里我们可以像下边这样:
+有时候，我们需要计算出资源的相对路径，例:
 
 ```haxe
 for(i in 0...5)
@@ -77,13 +77,12 @@ Heaps 已经提供了下边几种文件系统:
 
 你可以自由选择初使化这些资源挂载方式:
 
-* `hxd.Res.initEmbed()` 对应用于 EmbedFileSystem
+* `hxd.Res.initEmbed()` 对应 EmbedFileSystem，这个方法有可选参数，但由于是宏方法，参数不能是变量。
 
-* `hxd.Res.initLocal()` 对应用于 LocalFileSystem
+* `hxd.Res.initLocal()` 对应 LocalFileSystem
 
 * `hxd.Res.initPak()` 对应用于 PAK FileSystem - 将从本地文件系统依次加载 res.pak, res1.pak, res2.pak, 等等，直到找不到 resN.pak 文件
 
-&nbsp;
 &nbsp;
 &nbsp;
 
@@ -91,11 +90,10 @@ Heaps 已经提供了下边几种文件系统:
 
 你可以使用下边命令将资源文件夹(默认为 res)打包成 `pak` 文件
 
-```
+```bash
 haxelib run heaps pak
 ```
 
-&nbsp;
 &nbsp;
 &nbsp;
 
@@ -104,12 +102,26 @@ haxelib run heaps pak
 如果你想要使用“进度条”来显示 PAK 文件加载进度，可以重写 hxd.App 类的 `loadAssets` 方法，类似于:
 
 ```haxe
-override function loadAssets(done) {
-    new hxd.fmt.pak.Loader(s2d, done);
+class Game extends hxd.App {
+
+	override function init() {
+		trace("PAK is ready!");
+	}
+
+	override function loadAssets(onLoaded) {
+		new hxd.fmt.pak.Loader(s2d, onLoaded);
+	}
+
+	public static function main() {
+		new Game();
+	}
 }
 ```
 
-这个方法将会在 `init()` 调用之前调用，这时 `update()` 和 `onResize` 将不会被调用。
+是不是太简单了呢? 这个方法将会在 `.init()` 调用之前调用，这时 `update()` 和 `onResize` 还不会被触发。
 
-(个人注: 这种带进度条的显示方式，只适合于运行时 **从网络上** 加载 pak 文件)
-
+> 注: `hxd.fmt.pak.Loader` 目前仅支持 flash 平台，但不包括 flash air
+>
+> 如果你想在 flash air 中从网络上加载 PAK 文件，可以使用 `hxd.net.BinaryLoader`，由于 flash air 的 FileSystem 是属于 “本地文件系统”
+>
+> 因此你需要先把 Bytes 保存到本地，然后再调用 `hxd.Res.loader.fs.loadPak(path)`

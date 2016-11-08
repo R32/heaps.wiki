@@ -74,13 +74,13 @@ heaps 可以在运行时加载并解析 html 以及 css 文件为 UI 组件（h2
 
 ## CSS
 
-可以参考 `h2d.css.Parser` 文件.
+参考 `h2d.css.Parser` 文件
 
-* `VGroup(list)` : 表示用空格分隔的值
-* `VList(list)` : 表示用逗号分隔的值
+> `VGroup(list)` : 表示用空格分隔的值
+> `VList(list)` : 表示用逗号分隔的值
 
 
-由于 `h2d.css.default.css` 中设置了默认字体 "Arial", 12px 大小，因此你可能需要将这个字体在资源根目录。
+由于 `h2d.css.default.css` 中设置了默认字体 "Arial", 12px 大小，因此可能需要将这个字体在资源根目录。
 
 > TODO: 不知道 BitmapFont 是否能行
 
