@@ -44,3 +44,6 @@ obj.playAnimation(anim);
 请注意上边的 HMD lib 和动画并没有被缓存，如果你想要在场景中使用这些相同的 object 创建多个实例，你应该缓存它们的值以便于重新使用。
 
 你可以在 `samples/skin` 目录中找到一个完整的示例。
+
+> 可以在 <http://stackoverflow.com/questions/28635736/blender-fbx-import-from-ascii-format> 找到一个 FBX 的转换工具如果你使用 blender 的话,
+> 因为 blender 2.78 只能处理 bin 格式的 fbx 模型, 而 heaps 则只能解析 ascii 格式的 fbx
