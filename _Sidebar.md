@@ -8,8 +8,8 @@
  + [H2D Animation](https://github.com/r32/heaps/wiki/H2D-Animation)
  + [Displaying Text](https://github.com/r32/heaps/wiki/Displaying-Text)
  + Optimizing Bitmap Usage
- + Via TileGroup
- + Via SpriteBatch
+    * Via TileGroup
+    * Via SpriteBatch
  + H2D Events and Interactivity
  + H2D Layers
  + Filters
@@ -29,6 +29,7 @@
 * **HXD**
  + [Resource Management](https://github.com/r32/heaps/wiki/Resource-Management)
  + Sound
+ + [Keyboard](https://github.com/r32/heaps/wiki/Keyboard)
 
 * **Shaders**
  + HXSL Introduction]
