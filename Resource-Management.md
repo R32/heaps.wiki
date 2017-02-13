@@ -1,8 +1,4 @@
-Heaps 带有完善的 asset/resource 管理框架使。
-
-## Getting Started
-
-你可以直接访问你的资源通过访问 `hxd.Res` 类的静态成员，例如:
+heaps 带有完善的 asset/resource 管理框架, 可直接访问 `hxd.Res` 类的静态成员，例:
 
 ```haxe
 var tile = hxd.Res.myDirectory.myBitmap.toTile();
@@ -12,7 +8,9 @@ var tile = hxd.Res.myDirectory.myBitmap.toTile();
 &nbsp;
 &nbsp;
 
-请注意 `hxd.Res` 会自动扫描项目的 `res` 文件夹（或者通过 `-D resourcePath=PATH/TO` 定义的文件夹）。然后列出所有资源（所有资源都会智能提示给 IDE, 以确保你不会输错它们的名字，你只需要按下 Tab 键就可以自动补齐）。资源的类型依赖于文件的扩展名，资源文件将按下边方式转换成 Heaps 对应的类型:
+heaps 会自动扫描资源文件夹 `res` （`-D resourcePath=PATH/TO` 定义的文件夹）。
+然后列出所有资源智能提示给 IDE, 只需要按下 Tab 键即可自动补齐, 以确保不会有 typo 错误。
+资源的类型依赖于文件的扩展名，资源将被自动转换成相应的 Class, 参考如下:
 
  * `png,jpg,jpeg,gif`: [hxd.res.Image](https://github.com/ncannasse/heaps/blob/master/hxd/res/Image.hx)
  * `wav,mp3,ogg` : [hxd.res.Sound](https://github.com/ncannasse/heaps/blob/master/hxd/res/Sound.hx)
@@ -93,6 +91,8 @@ Heaps 已经提供了下边几种文件系统:
 ```bash
 haxelib run heaps pak
 ```
+
+细节可参考 `hxd/fmt/pak/Build.hx` 的源码
 
 &nbsp;
 &nbsp;
