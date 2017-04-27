@@ -1,13 +1,13 @@
 * **[Home](https://github.com/r32/heaps/wiki)**
-* [Getting Started](https://github.com/r32/heaps/wiki/Getting-Started)
+* [Getting Started](Getting-Started)
 
 ### H2D
 
-* [H2D Concepts](https://github.com/r32/heaps/wiki/H2D-Concepts)
-* [Sprite Properties](https://github.com/r32/heaps/wiki/Sprite-Properties)
-* [H2D Drawable](https://github.com/r32/heaps/wiki/H2D-Drawable)
-* [H2D Animation](https://github.com/r32/heaps/wiki/H2D-Animation)
-* [Displaying Text](https://github.com/r32/heaps/wiki/Displaying-Text)
+* [H2D Concepts](H2D-Concepts)
+* [Sprite Properties](Sprite-Properties)
+* [H2D Drawable](H2D-Drawable)
+* [H2D Animation](H2D-Animation)
+* [Displaying Text](Displaying-Text)
 * Optimizing Bitmap Usage
   - Via TileGroup
   - Via SpriteBatch
@@ -15,12 +15,12 @@
 * H2D Layers
 * Filters
 * Scene Size and Zoom
-* [H2D Comp + CSS](https://github.com/r32/heaps/wiki/H2D-CSS)
+* [H2D Comp + CSS](H2D-CSS)
 
 ### H3D
 
 * Scene and Camera
-* [Loading FBX Models](https://github.com/r32/heaps/wiki/Loading-FBX-Models)
+* [Loading FBX Models](Loading-FBX-Models)
 * Using UMD Models
 * Mesh Material
 * Lights
@@ -30,10 +30,10 @@
 
 ### HXD
 
-* [Resource Management](https://github.com/r32/heaps/wiki/Resource-Management)
-  - [DynamicText](hxd-res-DynamicText)
-* [Sound](https://github.com/r32/heaps/wiki/Sound)
-* [Keyboard](https://github.com/r32/heaps/wiki/Keyboard)
+* [Resource Management](Resource-Management)
+  - [DynamicText](DynamicText)
+* [Sound](Sound)
+* [Keyboard](Keyboard)
 
 ### Shaders
 
