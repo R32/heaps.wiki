@@ -1,6 +1,6 @@
 DynamicText 一般用于处理一些简单的模板字符串, 例如: `获得了 ::100:: G币。`, `消灭 ::10:: 个怪物`。
 
-这些模板字符串可保存为一个单独的 xml 文件下， 以方便在统一使用:
+这些模板字符串可保存为一个单独的 xml 文件， 以方便统一使用:
 
 ```xml
 <texts>
@@ -17,7 +17,7 @@ DynamicText 一般用于处理一些简单的模板字符串, 例如: `获得了
 </texts>
 ```
 
-一些 xml 文件的规则如下:
+文件规则如下:
 
 * 根元素名字随意, 上边示例中的 `texts`
 
@@ -35,22 +35,21 @@ DynamicText 一般用于处理一些简单的模板字符串, 例如: `获得了
   > 当然你得使用 h2d.HtmlText 才能显示 ui 元素。
 
 &nbsp;
-
-然后应该有一个类似于 Texts.hx(名字随意) 的类，由于是通过 "宏" 来解析, 因此代码会类似于:
+&nbsp;
 
 ```haxe
-@:build(hxd.res.DynamicText.build("texts.xml")
+@:build(hxd.res.DynamicText.build("texts.xml") // 宏构建
 class Texts {
 }
 ```
 
-简单定义一个空类即可, haxe 的"宏"会根据 xml 文件自动构建 Texts 类的所有字段, 如果你想要知道"宏"做了什么可以添加 `-D dump=pretty` 编译，即可在 dump 文件夹里查看
+如上所示, 定义一个类似于 Texts.hx(名字随意) 的类，"宏" 会根据 xml 文件自动构建 Texts 类的所有字段, 如果想要知道 "宏" 做了什么可以添加 `-D dump=pretty`, 编译后即可在 dump 文件夹里查看
 
 &nbsp;
+&nbsp;
 
-我们可以将 texts.xml 另外保存为 `texts.zhcn.xml` 如果需要本地化（localization）
+之后我们在另一个类中来调用它，我们可以将 texts.xml 另外保存为 `texts.zhcn.xml` 如果需要本地化（localization）
 
-之后我们在另一个类中来调用它:
 
 ```haxe
 import hxd.Res;
@@ -72,7 +71,6 @@ class App {
       time: "17:50",
       level: 7
     }));
-
 
     var cn = Res.texts_zhcn_xml.entry.getText();
     Texts.applyLang(cn);   // 本地化（localization）
