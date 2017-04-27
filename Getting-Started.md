@@ -4,12 +4,9 @@
 
 * 使用haxelib 安装这个框架. 如 `haxelib git heaps https://github.com/ncannasse/heaps.git`
 
-  > 可以先 `git clone https://github.com/ncannasse/heaps.git PATH/TO --depth=1 ` 到本地
-  >
-  > 然后 `haxelib dev heaps PATH/TO`
+  > 可以先 `git clone` 到本地, 然后执行 `haxelib dev heaps PATH/TO`.
 
 
-&nbsp;
 &nbsp;
 
 
@@ -37,7 +34,7 @@
 ```
 
 &nbsp;
-&nbsp;
+
 
 * 如果你想将上边示例编译为 javascript 用于 html5
   - 需要一个 html 文件并使用 `<script type="text/javascript" src="test.js"></script>` 添加编译后的文件。

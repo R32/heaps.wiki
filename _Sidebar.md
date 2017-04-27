@@ -31,7 +31,7 @@
 ### HXD
 
 * [Resource Management](https://github.com/r32/heaps/wiki/Resource-Management)
-  - [DynamicText](hxd-res-DynamicText.md)
+  - [DynamicText](hxd-res-DynamicText)
 * [Sound](https://github.com/r32/heaps/wiki/Sound)
 * [Keyboard](https://github.com/r32/heaps/wiki/Keyboard)
 
