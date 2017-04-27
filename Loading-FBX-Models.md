@@ -2,7 +2,7 @@
 
 Heaps 使用其自身的 3D 格式称之为 HMD，它能更快地加载及处理。默认情况下，Heaps 资源管理器将自动转换所有 FBX 到相应的 HMD 并缓存。参见 [资源管理](https://github.com/r32/heaps/wiki/Resource-Management)。
 
-# 导出
+## 导出
 
 为了导出 FBX 模型可以被加载到 HMD，请确保:
 
@@ -10,7 +10,7 @@ Heaps 使用其自身的 3D 格式称之为 HMD，它能更快地加载及处理
  * 导出时使用 Z-up axis
  * 导出时使用 BakeAnimation, 这将确保你的动画完全使用相同的名字创建。
 
-# 限制
+## 限制
 
 当使用 FBX 导出时将会有一些限制:
 
@@ -19,12 +19,12 @@ Heaps 使用其自身的 3D 格式称之为 HMD，它能更快地加载及处理
 * 尽量避免附加 object 到 Skin 和 bones，而是通过使用 `follow` 属性代码附加。
 
 
-# 预览
+## 预览
 
 为了查看你的 HMD 和 FBX 模型及其动画，可以使用在 `tools/fbx` 目录下找到 FBXViewer。如果你想知道有什么样的信息存储 HMD，可以按下 `Ctrl+S` 导出文本文件。
 
 
-# 加载及显示
+## 加载及显示
 
 想要添加 FBX/HMD 模型到场景中，首先你需要使用资源管理器加载它们:
 

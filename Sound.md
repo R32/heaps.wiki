@@ -1,4 +1,6 @@
-在 Heaps 中播放声音非常的简单:
+**Note: 最近的 commit 完全改动了声音方面的 API, 例如移除了 Worker 播放, 因此下边内容可能是过时的**
+
+播放声音非常的简单:
 
 ```haxe
 Res.mySound.play();
@@ -11,7 +13,7 @@ mySound 是一个 `hxd.res.Sound` 的实例，属于资源类型，由资源管�
 
 `hxd.res.Sound` 有如下方法和属性 :
 
-* `.play(loop = false, volume = 1.0)` : 播放音乐，并返回一个 `hxd.snd.Channel` 对象。
+* `.play(loop = false, volume = 1.0, ?channelGroup, ?soundGroup)` : 播放音乐，并返回一个 `hxd.snd.Channel` 对象。
 
 * `.stop()` : 停止播放
 
@@ -26,24 +28,32 @@ mySound 是一个 `hxd.res.Sound` 的实例，属于资源类型，由资源管�
 
 对于 `hxd.snd.Channel`，则有如下属性和方法可用 :
 
-* `res` : 与当前 Channel 相关联的 Sound 对象
-
 * `loop` : 在当声音播放完成后是否再次重复
 
-* `volume` : 音量, 0~1.0
+* `mute` :
 
-* `currentTime` : 音乐的当前播放时间。
+* `volume`: 音量, 0~1.0
+
+* `pause` : 可用于暂停音乐或从恢复播放
+
+* `duration` : 音乐的播放时长, 以秒为单位。例如: 一首歌可能时长3分20秒
+
+* `position` : 播放的当前位置, 以秒为单位。但播放结束后这值并不精准, 因此不适合来检测只否处于 playing 中
 
 * `.stop()` : 停止播放
 
-* `.fadeTo(volume: Float, time = 1.0, ?onFadeEnd: Void -> Void)` : 当 loop 为 true 时有效，在指定的 time 秒内将声音平滑调整至 volume 指定的音量，如果 onFadeEnd 参数不为 null， 那么当调整完成后将调用这个方法。这个方法并不会停止播放。
+* `.fadeTo(volume: Float, time = 1.0, ?onFadeEnd: Void -> Void)` : 在指定的 time 秒内将声音平滑调整至 volume 指定的音量，如果 onFadeEnd 参数不为 null， 那么当调整完成后将调用这个方法。这个方法并不会停止播放。
 
-* `.onEnd()` : 一个可重写的方法，当 loop 为 true 时才有效。在当声音播放完成后时将调用，每次播放完都会调用。主动调用 `stop()` 不会触发。
+* `.onEnd()` : 可重写。当声音播放完成后时将调用，如果 loop 值为 true, 则每次播放完都会调用。**注:** 主动调用 `stop()` 时不会触发 onEnd。
 
-* `.queueNext(s: Sound)` : 当 loop 为 true 时有效，在当前声音播放完成后，将 loop 参数提供的 Sound。
+* `.queueSound(s: Sound)` :
 
-* `.syncWith(src: Channel)` :
+#### NativeChannel
 
+需要注意的是 NativeChannel 与 Channel 并没有继承的关系
+
+
+#### SoundGroup & ChannelGroup
 
 
 ### 压缩 WAV 音乐
@@ -64,6 +74,17 @@ hxd.Res.initEmbed({
 
 > 注 : 将 wav 转换成 mp3 需要有 [lame](http://lame.sourceforge.net) 工具，并且 lame 在 `PATH`上。
 > 将 wav 转换成 ogg 则需要 [oggenc2](http://www.rarewares.org/index.php) 工具。
+
+&nbsp;
+&nbsp;
+
+### 工具
+
+参考 `hxd/snd/Convert` 可知你需要下载 lame 和 oggenc2 命令行工具用来处理音频格式转换.
+
+* lame 用于将 wav 转换成 mp3
+* oggenc2 用于将 wav 转换成 ogg
+* 如果你使用 linux 或 cygwin 可以使用 `sox` 用于转换 mp3 到 ogg
 
 &nbsp;
 &nbsp;
