@@ -1,13 +1,13 @@
 * **[Home](https://github.com/r32/heaps/wiki)**
-* [Getting Started](Getting-Started)
+* [[Getting Started]]
 
 ### H2D
 
-* [H2D Concepts](H2D-Concepts)
-* [Sprite Properties](Sprite-Properties)
-* [H2D Drawable](H2D-Drawable)
-* [H2D Animation](H2D-Animation)
-* [Displaying Text](Displaying-Text)
+* [[H2D Concepts]]
+* [[Sprite Properties]]
+* [[H2D Drawable]]]
+* [[H2D Animation]]
+* [[Displaying Text]]
 * Optimizing Bitmap Usage
   - Via TileGroup
   - Via SpriteBatch
@@ -20,7 +20,7 @@
 ### H3D
 
 * Scene and Camera
-* [Loading FBX Models](Loading-FBX-Models)
+* [[Loading FBX Models]]
 * Using UMD Models
 * Mesh Material
 * Lights
@@ -30,14 +30,14 @@
 
 ### HXD
 
-* [Resource Management](Resource-Management)
-  - [DynamicText](DynamicText)
-* [Sound](Sound)
-* [Keyboard](Keyboard)
+* [[Resource Management]]
+  - [[DynamicText]]
+* [[Sound]]
+* [[Keyboard]]
 
 ### Shaders
 
-* HXSL Introduction]
+* HXSL Introduction
 * Comparison with GLSL
 * Writing Custom Shaders
 * Runtime Shader Linking
