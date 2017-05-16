@@ -1,14 +1,12 @@
-**Note: 最近的 commit 完全改动了声音方面的 API, 例如移除了 Worker 播放, 因此下边内容可能是过时的**
-
-播放声音非常的简单:
+在资源管理器的帮助下, 声音的播放非常简单:
 
 ```haxe
 Res.mySound.play();
 ```
 
-mySound 是一个 `hxd.res.Sound` 的实例，属于资源类型，由资源管理器自动将任意的 mp3, ogg, 或 wav 文件转换成统一的 Sound 类型以便于直接播放。资源自动转换规则（参看 [资源管理](https://github.com/r32/heaps/wiki/Resource-Management)）
+mySound 是一个 `hxd.res.Sound` 的实例，属于资源类型，由资源管理器自动将任意的 mp3, ogg, 或 wav 文件转换成统一的 Sound 类型以便于直接播放。资源自动转换规则（参看 [资源管理](Resource-Management)）
 
-> 注: 播放 ogg 需要 [haxelib stb_ogg_sound](https://github.com/shohei909/haxe_stb_ogg_sound) 支持
+> 注: 播放 ogg 只支持 hashlink 平台或者使用 [haxelib stb_ogg_sound](https://github.com/shohei909/haxe_stb_ogg_sound)
 
 
 `hxd.res.Sound` 有如下方法和属性 :
@@ -23,10 +21,12 @@ mySound 是一个 `hxd.res.Sound` 的实例，属于资源类型，由资源管�
 
 
 &nbsp;
-&nbsp;
 
 
-对于 `hxd.snd.Channel`，则有如下属性和方法可用 :
+实际上大多数情况下都是使用 Channel 来控制 Sound 的播放，因为 `.play()` 将返回一个 Chnanel 对象.
+
+
+`hxd.snd.Channel`，的属性和方法大致如下 :
 
 * `loop` : 在当声音播放完成后是否再次重复
 
@@ -46,7 +46,14 @@ mySound 是一个 `hxd.res.Sound` 的实例，属于资源类型，由资源管�
 
 * `.onEnd()` : 可重写。当声音播放完成后时将调用，如果 loop 值为 true, 则每次播放完都会调用。**注:** 主动调用 `stop()` 时不会触发 onEnd。
 
-* `.queueSound(s: Sound)` :
+  > Note: 一个短的 Sound 似乎会触发二次? 也许是个 Bug
+
+* `.queueSound(s: Sound)` : 添加另一个声音到队列当当前 sound 播放完毕后会立即播放队中的下一个,
+这个方法同样会触发 onEnd 事件.
+
+  > note: 从 mp3 queue 到一个短的 wav 时有杂音, 但从 wav queue 到 mp3 则没问题.
+
+* 如何检测处理 playing? 似乎可以通过检测 source 是否为 null, 这有一个问题就是在调用 .play() 之后的瞬间 source 的值同样是为 null.
 
 #### NativeChannel
 
@@ -80,7 +87,7 @@ hxd.Res.initEmbed({
 
 ### 工具
 
-参考 `hxd/snd/Convert` 可知你需要下载 lame 和 oggenc2 命令行工具用来处理音频格式转换.
+参考 `hxd/snd/Convert` 可知, 你需要下载 lame 和 oggenc2 命令行工具用来处理音频格式转换.
 
 * lame 用于将 wav 转换成 mp3
 * oggenc2 用于将 wav 转换成 ogg
@@ -89,9 +96,31 @@ hxd.Res.initEmbed({
 &nbsp;
 &nbsp;
 
+
+### 其它
+
+
+heaps 更改了声音播放的底层, 任何可播放的音乐都必须自行解压提取出 PCM，因此一个音乐文件最后将被解压成:
+
+```haxe
+// 参考 hxd.snd.Data
+samples: Int;        // 音乐文件 sample 的总数量
+samplingRate : Int;  // 每 1 秒所包含的 sample 数量。例如这个值一般等于: 44100
+sampleFormat: Enum;  // UI8, I16, F32,
+channels: Int;       // 声道的数量
+
+// 一个音乐的总播放时间 duration 的值为 samples / samplingRate
+```
+
+一个音乐文件一次性便解压提取出所有 PCM 数据，而非固定大小的 sample-buffer 形式
+
+
+&nbsp;
+&nbsp;
+
 ### ~~使用 Worker 播放声音~~
 
-**最新的版本已经移除了worker的播放, 因此后边的内容不需要再看了**
+**最新的版本已经移除了worker的播放, 因此后边的内容已经是过时的**
 
 这项功能目前 **只支持 flash**, 这是一个超赞的特性，因为它将播放开销转移到了工作进程。可参考下边示例来启用这个特性 :
 
@@ -120,17 +149,3 @@ class Game extends hxd.App {
 
 > 注 : (1) 如果你选择 PAK 的挂载方式，则必须打包成 AIR。
 > (2) Flash Player 只支持以 initEmbed 的形式开启 Worker 播放，而远程加载 PAK 的方式 Worker 将取不到资源，而且资源挂载可能会冲突，如果你已经 initembed 了一些文件,就不能再切换到 pak 了。
-
-
-## 高级
-
-这里描述一些较底层的原理。（不保证内容的正确性）
-
-TODO: 感觉这个工作线程的播放设计得非常复杂，因为还要兼容正常播放，我不知道把这些写在这里是否合适。
-
-> `hxd.Worker::isWorker == true` 表示当前是否处于工作线程，或者 **伪工作线程(debugPeer)** ,
-> 因此你应该使用 `useWorker` 来检测是否为工作线程
->
-> 对于开启工作线程模式的状态下，播放音乐时将在 “主线” 和 “分线” 分别建立一个同 ID 值的 Channel
->
-> 但是即使没有开启工作线程，同样会建立了二个 Channel，它们各自存在于不同的 Worker(伪Worker)

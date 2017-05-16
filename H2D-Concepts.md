@@ -1,8 +1,8 @@
-在深入讨论 H2D 之前，我们将介始一些概念
+在深入讨论 H2D 之前，我们将介绍一些概念
 
 
 **In-Memory Bitmap**
-> 位图数据([h2d.BitmapData](https://github.com/ncannasse/heaps/blob/master/hxd/BitmapData.hx)) 存储于内存，你可以修改修改以及访问其中的某个像素，在 heaps 中显示这张图片先转换成 Texture(纹理)。
+> 位图数据([h2d.BitmapData](https://github.com/ncannasse/heaps/blob/master/hxd/BitmapData.hx)) 存储于内存，你可以修改以及访问其中的某个像素，在 heaps 中显示这张图片先转换成 Texture(纹理)。
 
 &nbsp;
 &nbsp;
@@ -70,7 +70,7 @@
 &nbsp;
 &nbsp;
 
-通过上边的介绍，让我们回到 Home 页中的示例,
+通过上边的介绍，让我们参考如下示例:
 
 ```haxe
     class Main extends hxd.App {

@@ -1,4 +1,4 @@
-这个 WiKi 的源文档（英语）在: <https://github.com/ncannasse/heaps/wiki>
+这个 WiKi 的源文档（英语）在: <https://github.com/HeapsIO/heaps/wiki>
 
 ------
 

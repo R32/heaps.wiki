@@ -118,7 +118,7 @@ class Game extends hxd.App {
 }
 ```
 
-是不是太简单了呢? 这个方法将会在 `.init()` 调用之前调用，这时 `update()` 和 `onResize` 还不会被触发。
+是不是太简单了呢? `loadAssets` 将会在 `.init()` 之前调用，这时 `update()` 和 `onResize` 还不会被触发。
 
 > 注: `hxd.fmt.pak.Loader` 目前仅支持 flash 平台，但不包括 flash air
 >
