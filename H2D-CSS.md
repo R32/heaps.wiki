@@ -36,7 +36,7 @@ heaps 可以在运行时加载并解析 html 以及 css 文件为 UI 组件（h2
 
 * `select` : 对应为 `h2d.comp.Select`
 
-* `option` : 父元素必须为 select，因为这个元素的 innerData 将会添加到 select 对象上去
+  - `option` : 父元素必须为 select，因为这个元素的 innerData 将会添加到 select 对象上去
 
 * `value` : 对应为 `h2d.comp.Value`
 
@@ -49,7 +49,7 @@ heaps 可以在运行时加载并解析 html 以及 css 文件为 UI 组件（h2
 
 * `id` : 参考 h2d.comp.JQuery 及 sample/comp 示例
 
-* `value` : 仅作用于 `slider, input, color, value, [button=""], [option=null]` 这些元素
+* `value` : 作用于 `slider, input, color, value, button, option`
 
 * `style` :
 
@@ -208,4 +208,4 @@ heaps 可以在运行时加载并解析 html 以及 css 文件为 UI 组件（h2
 
 ------
 
-你可以在 `samples/comps` 找到一个完整的示例:
+示例: `samples/VisualComponents.hx`

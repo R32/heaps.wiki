@@ -2,7 +2,7 @@
 
 
 **In-Memory Bitmap**
-> 位图数据([h2d.BitmapData](https://github.com/ncannasse/heaps/blob/master/hxd/BitmapData.hx)) 存储于内存，你可以修改以及访问其中的某个像素，在 heaps 中显示这张图片先转换成 Texture(纹理)。
+> 位图数据([h2d.BitmapData](https://github.com/HeapsIO/heaps/blob/master/hxd/BitmapData.hx)) 存储于内存，你可以修改以及访问其中的某个像素，在 heaps 中显示这张图片先转换成 Texture(纹理)。
 
 &nbsp;
 &nbsp;
@@ -12,7 +12,7 @@
 &nbsp;
 
 **Texture**
-> 纹理([h3d.mat.Texture](https://github.com/ncannasse/heaps/blob/master/h3d/mat/Texture.hx)) 像素数据已经分配到显存，因此你不能访问或修改其中的某个像素，但是可以用于显示 2D 图片或 3D 模型
+> 纹理([h3d.mat.Texture](https://github.com/HeapsIO/heaps/blob/master/h3d/mat/Texture.hx)) 像素数据已经分配到显存，因此你不能访问或修改其中的某个像素，但是可以用于显示 2D 图片或 3D 模型
 
 &nbsp;
 &nbsp;
@@ -22,7 +22,7 @@
 &nbsp;
 
 **Tile**
-> 图贴([h2d.Tile](https://github.com/ncannasse/heaps/blob/master/h2d/Tile.hx))，属于 texture 的一部分。例如一个 256x256 大小的 texture 可能包含有多个图贴，如帧动画。图贴以像素为单位包含有坐标(x, y), 大小(width, height)以及支点位置(pivot position)(dx, dy)等属性
+> 图贴([h2d.Tile](https://github.com/HeapsIO/heaps/blob/master/h2d/Tile.hx))，属于 texture 的一部分。例如一个 256x256 大小的 texture 可能包含有多个图贴，如帧动画。图贴以像素为单位包含有坐标(x, y), 大小(width, height)以及支点位置(pivot position)(dx, dy)等属性
 
 &nbsp;
 &nbsp;
@@ -42,7 +42,7 @@
 &nbsp;
 
 **Sprite**
-> [h2d.Sprite](https://github.com/ncannasse/heaps/blob/master/h2d/Sprite.hx) 是所有 2D 显示对象的基类。它包含有坐标(x, y), 缩放(scaleX, scaleY), 旋转角度(rotation)等等这些属性。它可以包含(addChild)其它的 sprite。
+> [h2d.Sprite](https://github.com/HeapsIO/heaps/blob/master/h2d/Sprite.hx) 是所有 2D 显示对象的基类。它包含有坐标(x, y), 缩放(scaleX, scaleY), 旋转角度(rotation)等等这些属性。它可以包含(addChild)其它的 sprite。
 &nbsp;
 &nbsp;
 &nbsp;
@@ -51,7 +51,7 @@
 &nbsp;
 
 **Scene**
-> 场景([h2d.Scene](https://github.com/ncannasse/heaps/blob/master/h2d/Scene.hx))，一个特殊的 sprite 位于显示树的根部，在 hxd.App 类中可以通过属性 s2d 访问它。 你应该把需要显示的 sprite 添加到场景。场景同样可以处理交互事件，如 click, touch 以及键盘按键
+> 场景([h2d.Scene](https://github.com/HeapsIO/heaps/blob/master/h2d/Scene.hx))，一个特殊的 sprite 位于显示树的根部，在 hxd.App 类中可以通过属性 s2d 访问它。 你应该把需要显示的 sprite 添加到场景。场景同样可以处理交互事件，如 click, touch 以及键盘按键
 
 &nbsp;
 &nbsp;
@@ -61,7 +61,7 @@
 &nbsp;
 
 **Bitmap Sprite**
-> 位图（[h2d.Bitmap](https://github.com/ncannasse/heaps/blob/master/h2d/Bitmap.hx)）是一个 sprite ，它允许在 sprite 的所在位置显示一个单独的 Tile 。如下边的示例
+> 位图（[h2d.Bitmap](https://github.com/HeapsIO/heaps/blob/master/h2d/Bitmap.hx)）是一个 sprite ，它允许在 sprite 的所在位置显示一个单独的 Tile 。如下边的示例
 
 &nbsp;
 &nbsp;

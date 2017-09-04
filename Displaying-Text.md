@@ -8,7 +8,7 @@
 
  * `hxd.res.Font` 表示 ttf 字体文件。它通过 hxd.res.FontBuild 动态创建字体，即动态地创建一个 png32 图，并把文字画上去。
 
-   > 个人注：不推荐使用动态创建字体的方式。
+   > 不推荐使用动态创建字体的方式，而是应该尽量使用各种文字(BitmapFont)工具来创建
 
 
 上边看上去非常的复杂，但其实获得 h2d.Font 实例非常简单，当你键入 `hxd.Res.` 时, IDE 将智能提示有哪些资源可用。
@@ -95,7 +95,13 @@ fontBuilder 生成的 BitmapFont 为 `.png + .xml` 文件，你需要手动修�
 
 对于字体选择，可优先选择 “像素/点阵”字体，因为这种字体在缩放后仍然非常清淅。
 
-* (**推荐**) Hippopo 美化版宋体(或北大中文论坛-超宋体), 8,10,11,12号点阵字体, [更多描述...](http://bbs.tgbus.com/thread-401219-1-1.html) ，基于 winXp 的宋体修改，估计需要购买授权
+* DroidSansFallback ,. 相对来说也很不错, 即使是 10 号字体,虽然有变型, **Free**
+
+* 思源黑体,SourceHanSansK, 似乎 google 与 adobe 使用的名字不一样。 **Free**
+
+  > 或许可以选 16 号的字体, 然后缩放 50% 这样比直接使用 8 号字体要清楚。
+
+* Hippopo 美化版宋体(或北大中文论坛-超宋体), 8,10,11,12号点阵字体, [更多描述...](http://bbs.tgbus.com/thread-401219-1-1.html) ，基于 winXp 的宋体修改，**版权未知**
 
   > TTC字符（估计一些只能处理ttf的软件识别不了，对于 fontbuild 可以改扩展名即可）
 
@@ -104,8 +110,7 @@ fontBuilder 生成的 BitmapFont 为 `.png + .xml` 文件，你需要手动修�
   > 详细说明在, <http://bbs.themex.net/forumdisplay.php?f=87> 字体可以百度到下载。
   > 使用 fontBuild 工具虽然选择的字号都是一样的，但出来的字比 Hippopo 小一号
 
-* DroidSansFallback ,Free. 相对来说也很不错, 即使是 10 号字体,虽然有变型, 但可以接受
+* [wiki/List_of_CJK_fonts](https://en.wikipedia.org/wiki/List_of_CJK_fonts) 里面标明 [F] 的是可以免费商用的
 
-* [zpix](https://github.com/SolidZORO/zpix-pixel-font) 12号点阵字体, 商业项目需要购买授权, 导出10号字体时不如 DroidSansFallback,但标点符号比它清楚
+* <http://zenozeng.github.io/Free-Chinese-Fonts/> 这个链接字体不少，但好像也没几个能用的.
 
-* 微软系统自带的 mingliu 字体，8号字， 未测试
