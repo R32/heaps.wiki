@@ -1,34 +1,28 @@
 * **[Home](https://github.com/r32/heaps/wiki)**
 * [[Getting Started]]
 
-### H2D
+* H2D
+  * [[H2D Concepts]]
+  * [[Sprite Properties]]
+  * [[H2D Drawable]]]
+  * [[H2D Animation]]
+  * [[Displaying Text]]
+  * [H2D Comp + CSS](H2D-CSS)
 
-* [[H2D Concepts]]
-* [[Sprite Properties]]
-* [[H2D Drawable]]]
-* [[H2D Animation]]
-* [[Displaying Text]]
-* [H2D Comp + CSS](H2D-CSS)
+* H3D
+  * [[Loading FBX Models]]
 
-### H3D
+* HXD
+  * [[Resource Management]]
+  * [[DynamicText]]
+  * [[Sound]]
 
-* [[Loading FBX Models]]
+* Input
+  * [[Keyboard]]
 
-### HXD
+* Shaders
+  * HXSL Introduction ( **SOON** )
 
-* [[Resource Management]]
-  - [[DynamicText]]
-* [[Sound]]
-
-### Input
-
-* [[Keyboard]]
-
-### Shaders
-
-* HXSL Introduction ( **SOON** )
-
-### Tools
-
-### Misc
+* Tools
+  * [castle DB](http://castledb.org/)
 
