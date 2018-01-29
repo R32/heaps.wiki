@@ -1,47 +1,31 @@
-在显示文本之前，我们需要了解一些与字体相关的类：
+首先需要了解一些概念就是所有文字，都是通过先制做 bitmap font, 之后再像图片一样显示这些字体。
 
- * **`h2d.Font`** 主字体类，用于给 `h2d.Text` 提供显示字体。这个类其实就是像是一个 tile 管理器，以字符作索引获取相应的 tile。
+> 将文字制成图片或许会有版权的问题，因为这属于嵌入字体。
 
- * hxd.res.BitmapFont 表示位图字体文件（.png + .fnt），使用 [FontBuilder](https://github.com/andryblack/fontbuilder/downloads) 制做。
+### h2d.Font
 
-   > 实际上这个工具只得到 .png + .xml 文件，你需要手动将 .xml 改名为 .fnt 并全都放置于资源目录下，资源默认为根项目下的 res 文件夹，或通过 `-D resourcesPath=resPath` 定义的目录
+一个 tile 文字管理器, 通过 heaps 的资源管理器你能很容易地创建它, 你只需要将制做好的字体放在项目根目录的 `res` 目录下就可以了（或通过 `-D resourcesPath=dir` 指定）
 
- * `hxd.res.Font` 表示 ttf 字体文件。它通过 hxd.res.FontBuild 动态创建字体，即动态地创建一个 png32 图，并把文字画上去。
-
-   > 不推荐使用动态创建字体的方式，而是应该尽量使用各种文字(BitmapFont)工具来创建
-
-
-上边看上去非常的复杂，但其实获得 h2d.Font 实例非常简单，当你键入 `hxd.Res.` 时, IDE 将智能提示有哪些资源可用。
-
-对于 BitmapFont，由于字体大小是固定的，因此不需要构建直接引用就好:
-
-```haxe
-var bft: h2d.Font = hxd.Res.some_bmp_font.toFont();
+```hx
+var defaultFont = hxd.res.DefaultFont.get();  // 这是 heaps 自带的英文字符字体。
+var myfont = hxd.Res.myfont.toFont();         // 由资源管理器自动处理
 ```
 
-而对于 ttf 字体（hxd.res.Font）则必须要提供 `size` 参数，以及可选的 `options` 参数，建议查看 [`hxd.res.Font`](https://github.com/ncannasse/heaps/blob/master/hxd/res/Font.hx)
+* [FontBuilder](https://github.com/andryblack/fontbuilder/downloads) 没人发布新的 release 版本，只能下载那个旧的。 导出后需要手动修改 xml 后缀名为 .fnt
 
-```haxe
-var ttf = hxd.Res.my_ttf.build(12);
-```
+* [在线制做 (flash 应用)](http://kvazars.com/littera/)
 
-> 目前根据 ttf 字体动态创建 h2d.Font 只持 flash, js 和 haxelib lime
 
 &nbsp;
 &nbsp;
-
 
 ### h2d.Text
 
-一个文本显示对象，它包含有以下常用的属性:
+一个最简单文本显示对象, 先描述几个属性或方法：
 
-* `text: hxd.UString` : 需要显示的文本字符串
+* `maxWidth: Int` : 最大的显示宽度，如果设置了这个值，那么当文本内容超过 `maxWidth` 时将会自动换行。如果这个值为 `null` 将不会自动换行。
 
-* `textColor: Int` : 字体颜色，如 `0xffffff`。
-
-* `maxWidth: Int` : 最大显示宽度，如果你设置了这个值，那么当文本内容超过 `maxWidth` 时将会自动换行。如果这个值为 `null` 将不会自动换行。
-
-  > h2d.Text 将会根据这个值自动处理 "英文单词" 的换行问题，但这对显示中文字体非常不友好。
+  > h2d.Text 将会根据这个值自动处理 "英文单词" 的换行问题，但对中文字体自动换行就有点不太好用了。
   >
   > 自动换行的形式实际上与 `.splitText()` 返回的字符串是一样的。
 
@@ -54,7 +38,7 @@ var ttf = hxd.Res.my_ttf.build(12);
 下边是一个简单的示例:
 
 ```haxe
-var ft: h2d.Font = hxd.Res.some_font.toFont();
+var ft: h2d.Font = hxd.res.DefaultFont.get(); // 这是 heaps 自带的一个英文字体。
 
 var tf = new h2d.Text(font, s2d);
 
@@ -70,21 +54,26 @@ tf.text = "hello heaps!";
 &nbsp;
 &nbsp;
 
+### h2d.TextInput
 
-### about FontBuilder
+各功能非常完美，支持 selection, undo/redo。 注: 目前还不支持 copy/paste 功能。
 
-fontBuilder 生成的 BitmapFont 为 `.png + .xml` 文件，你需要手动修改 `.xml` 为 `.fnt`。
+在 hldx 或 hlsdl 桌面平台(只测试了windows)都能正常响应 IME 事件并正确地输入中文, 但 flash 和 h5 还不能响应 IME 事件。
 
-在 fontBuilder 中去掉 Smoothing 选项会使字体更新淅，并且由于只有纯白色，因此导出的 png 文件也更小
+> 也许得使用一个源生的 input 组件覆盖在上边？因为 h5 的 compositionend 相关的事件好像不用用在 canvas 元素上。
+>
+> 而 flash 的话, flash air 手机是不支持 IME 事件的。
 
+
+* `backgroundColor`: 必须得设置其透明值, 例如: 0x80ff0000, 这个属性来自 Interactive, 一般情况下用来测试事件响应的区域。
 
 &nbsp;
 &nbsp;
 
 
-### for chinese font(关于中文字体)
+### 关于中文字体
 
-首先你可能需要处理中文的正确换行，除非文字中没有空格。
+首先你可能需要处理中文的正确换行，因为自动换行时，英文如果单词断了，会把单词换行, 而中文是没有空格，有时会把整个句子自动换行。
 
 1. 通过 `h2d.Text::calcTextWidth(CN_Text)` 计算文字显示后占用的真实宽度如果大于 `maxWidth`，那么你应该在正确的字符后边添加 `\n` 作为换行符
 
