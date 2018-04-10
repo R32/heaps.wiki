@@ -1,4 +1,6 @@
-heaps 可以在运行时加载并解析 html 以及 css 文件为 UI 组件（h2d.comp.Component），用于快速的创建 UI。
+由于 `h2d.Flow` 能快速地布局, 因此 css 组件已经在 [deleted h2d.comp/css](https://github.com/HeapsIO/heaps/commit/8672fac) 被完全删除，因此下边的内容已经是过时了的
+
+实际上 `h2d.Flow` 非常地简单, 虽然它的源码看上去很长, 你可以把它看成一个用来布局的容器。
 
 ## HTML Element
 

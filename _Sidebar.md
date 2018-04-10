@@ -6,7 +6,7 @@
   * [[H2D Drawable]]]
   * [[H2D Animation]]
   * [[Displaying Text]]
-  * [H2D Comp + CSS](H2D-CSS)
+  * [**Outdated** H2D Comp + CSS](H2D-CSS)
 * H3D
   * [[Loading FBX Models]]
 * HXD
@@ -19,4 +19,3 @@
   * HXSL Introduction ( **SOON** )
 * Tools
   * [castle DB](http://castledb.org/)
-

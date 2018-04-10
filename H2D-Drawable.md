@@ -24,7 +24,7 @@
 
   - `Screen` : TODO:（个人注: 感觉和 SoftAdd 好像没什么差别）
 
-* `filter` : 当 sprite 发生了缩放（放大或缩小），默认情况下 Heaps 将使用最近的像素显示。这个能创建漂亮的像素效果对于一些游戏，但很可能并不适合你的游戏。你可以尝试设置这个值为 true，这将启用 bilinear 滤镜，使 sprite 看上去有些模糊不会那么尖锐。
+* `filter` : 当发生缩放时，默认情况下将使用最近的(nearest)像素填充。这个能创建漂亮的像素效果对于一些游戏，但很可能并不适合你的游戏。你可以尝试设置这个值为 true，这将启用 bilinear 滤镜，使 sprite 看上去有些模糊不会那么尖锐。
 
 * `shaders` : 每个 `Drawable` 可以添加 shaders 用于修改其显示, Shaders 将在后边介绍
 

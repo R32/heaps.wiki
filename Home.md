@@ -2,9 +2,13 @@
 
 ------
 
-**Heaps** 是一个跨平台图形引擎用于高性能游戏，在桌面端和移动端都将使用 GPU 渲染。目前这个框架支持 HTML5 WebGL，Flash Stage3D，HashLink(OpenGL 的 Window桌面程序)。
+**Heaps** 是一个跨平台 GPU 图形引擎用于创建游戏。Heaps 目前支持如下平台:
 
-> 移动端目前支持不太好, 只能是 Flash AIR 的形式, 虽然有 Lime 但是支持不太好!
+* HTML5(WebGL)
+* 手机(iOS, tvOS, Android)
+* 桌面平台 OpenGL(Win/Linux/OSX) 或 DirectX11(Win)
+* 机台(Nintendo Switch, Sony PS4, XBox One - 需要注册成为游戏开发者)
+* Flash Stage3D
 
 Heaps 的 API 由下列顶层包（目录）组成:
 
@@ -17,6 +21,3 @@ Heaps 的 API 由下列顶层包（目录）组成:
 - **`hxsl`**: 着色器实现
 
 你可以从 [Getting Started](Getting-Started) 开始
-
-注: 实际上这个引擎还有一个配套的[数据编辑器](https://github.com/ncannasse/castle),
-

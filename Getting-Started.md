@@ -6,7 +6,7 @@
 
   > 可以先 `git clone` 到本地, 然后执行 `haxelib dev heaps PATH/TO`.
   >
-  > 如果是编译到 HL ,在 HL 的源码中还有几个库需要自已添加一下, 如: hldx, hlsdl(与hldx互斥, 因为这个是 opengl, 而另一个则是 dx11), hlopenal
+  > 如果是编译到 HL ,在 HL 的源码中还有几个库需要自已添加一下, 如: hlopenal, hldx 和 hlsdl(与hldx互斥, 因为这个是 opengl, 而另一个则是 dx11),
 
 
 &nbsp;

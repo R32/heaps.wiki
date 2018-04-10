@@ -1,7 +1,7 @@
 在深入讨论 H2D 之前，我们将介绍一些概念
 
 
-#### In-Memory Bitmap
+### In-Memory Bitmap
 
 位图数据([hxd.BitmapData](https://github.com/HeapsIO/heaps/blob/master/hxd/BitmapData.hx)) 存储于内存，你可以修改以及访问其中的某个像素，在 heaps 中显示这张图片先转换成 Texture(纹理)。
 
@@ -19,7 +19,7 @@ var tile = h2d.Tile.fromBitmap(bd);
 &nbsp;
 
 
-#### Texture
+### Texture
 
 纹理([h3d.mat.Texture](https://github.com/HeapsIO/heaps/blob/master/h3d/mat/Texture.hx)) 像素数据已经分配到显存，因此你不能访问或修改其中的某个像素，但是可以用于显示 2D 图片或 3D 模型
 
@@ -31,7 +31,7 @@ var tile = h2d.Tile.fromBitmap(bd);
 &nbsp;
 
 
-#### Tile
+### Tile
 
 图贴([h2d.Tile](https://github.com/HeapsIO/heaps/blob/master/h2d/Tile.hx))，属于 texture 的一部分。例如一个 256x256 大小的 texture 可能包含有多个图贴，如帧动画。图贴以像素为单位包含有坐标(x, y), 大小(width, height)以及支点位置(pivot position)(dx, dy)等属性
 
@@ -51,7 +51,7 @@ var tile = h2d.Tile.fromBitmap(bd);
 &nbsp;
 
 
-#### Sprite
+### Sprite
 
 [h2d.Sprite](https://github.com/HeapsIO/heaps/blob/master/h2d/Sprite.hx) 是所有 2D 显示对象的基类。它包含有坐标(x, y), 缩放(scaleX, scaleY), 旋转角度(rotation)等等这些属性。它可以包含(addChild)其它的 sprite。
 
@@ -60,26 +60,21 @@ var tile = h2d.Tile.fromBitmap(bd);
 &nbsp;
 &nbsp;
 
-#### Scene
+### Scene
 
 场景([h2d.Scene](https://github.com/HeapsIO/heaps/blob/master/h2d/Scene.hx))，一个特殊的 sprite 位于显示树的根部，在 hxd.App 类中可以通过属性 s2d 访问它。 你应该把需要显示的 sprite 添加到场景。场景同样可以处理交互事件，如 click, touch 以及键盘按键
 
 &nbsp;
 &nbsp;
-&nbsp;
-&nbsp;
 
-
-#### Bitmap Sprite
+### Bitmap Sprite
 
 位图（[h2d.Bitmap](https://github.com/HeapsIO/heaps/blob/master/h2d/Bitmap.hx)）是一个 sprite ，它允许在 sprite 的所在位置显示一个单独的 Tile 。如下边的示例
 
 &nbsp;
 &nbsp;
-&nbsp;
-&nbsp;
 
-#### SpriteBatch & TileGroup
+### SpriteBatch & TileGroup
 
 SpriteBatch 适合用来做不停动用的元素, 例如: 粒子(Particles)效果，或者一些飞来飞去的小鸟什么的,
 
@@ -123,3 +118,13 @@ TileGroup 则适合做一些静止的元素, 例如用 tile 铺地图，或对�
 ```
 
 但是需要注意的是, 更改了 tile 的 dx/dy 属性后你需要重新调整 bmp 的位置。
+
+### 杂项
+
+一些值的区别:
+
+width: 总的来说, 使用 s2d.width 或 s2d.width 的值就可以了。
+
+* `hxd.System.width`: 系统屏幕的宽度, 例如: 1440x900 的显示器则这个值为 1440.
+* `hxd.Stage.getInstance().width`: App 窗口宽度.
+* `hxd.App::s2d.width`: 哪果没调用 `s2d.setFixedSize()` 时没有结 s2d 进行缩放时, 那么它将等于 state.width.
